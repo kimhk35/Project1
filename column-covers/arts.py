@@ -515,3 +515,32 @@ def art_itinerary(c):
         s.append(f'<text x="{x}" y="{y+13}" font-family="Noto Serif KR" font-weight="900" font-size="{15 if len(t) > 2 else 17}" fill="{bg if hl else ink}" text-anchor="middle">{t}</text>')
     s.append(f'<text x="580" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="end">요건과 요건이 서로 건네주는 것</text>')
     return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
+
+
+def art_sixfour(c):
+    # six requirements regrouped into four classroom components
+    ink, acc, bg, a2, mute = c['ink'], c['acc'], c['bg'], c['acc2'], c['mute']
+    s = []
+    six = ['목표', '구조', '기억', '제약', '확신도', '결과']
+    four = [('①', '의도 정립'), ('②', '구조적 근거화'), ('③', '위임 판단'), ('④', '확신도 보정·검증')]
+    to = [0, 1, 1, 2, 3, 3]
+    lx, ys = 70, [48 + k * 58 for k in range(6)]
+    rx, rw, rh = 330, 240, 64
+    ry = [42 + k * 86 for k in range(4)]
+    for k, t in enumerate(six):
+        j = to[k]
+        y1, y2 = ys[k], ry[j] + rh / 2 + (-10 if k in (1, 4) else 10 if k in (2, 5) else 0)
+        col = a2 if j == 2 else acc
+        s.append(f'<path d="M{lx+34} {y1} C 220 {y1}, 230 {y2}, {rx} {y2}" fill="none" stroke="{col}" stroke-width="2.4" opacity=".75"/>')
+    for k, t in enumerate(six):
+        s.append(f'<circle cx="{lx}" cy="{ys[k]}" r="26" fill="{bg}" stroke="{ink}" stroke-width="2.2"/>')
+        s.append(f'<text x="{lx}" y="{ys[k]+5}" font-family="Noto Serif KR" font-weight="900" font-size="{12 if len(t) > 2 else 14}" fill="{ink}" text-anchor="middle">{t}</text>')
+    for j, (n, t) in enumerate(four):
+        y = ry[j]
+        hl = j == 2
+        s.append(f'<rect x="{rx}" y="{y}" width="{rw}" height="{rh}" rx="10" fill="{a2 if hl else bg}" stroke="{ink}" stroke-width="2.4"/>')
+        s.append(f'<text x="{rx+20}" y="{y+41}" font-family="Noto Serif KR" font-weight="900" font-size="24" fill="{bg if hl else acc}">{n}</text>')
+        s.append(f'<text x="{rx+56}" y="{y+40}" font-family="Noto Serif KR" font-weight="900" font-size="18" fill="{bg if hl else ink}">{t}</text>')
+    s.append(f'<text x="{lx}" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="middle">여섯 요건</text>')
+    s.append(f'<text x="{rx+rw}" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="end">교사가 볼 수 있는 네 가지 행동</text>')
+    return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
