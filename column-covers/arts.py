@@ -544,3 +544,28 @@ def art_sixfour(c):
     s.append(f'<text x="{lx}" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="middle">여섯 요건</text>')
     s.append(f'<text x="{rx+rw}" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="end">교사가 볼 수 있는 네 가지 행동</text>')
     return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
+
+
+def art_order(c):
+    # order before speed: five steps to climb before full rollout, and the shortcut that skips them
+    ink, acc, bg, a2, mute = c['ink'], c['acc'], c['bg'], c['acc2'], c['mute']
+    s = []
+    steps = ['교과별 검증', '책임과 이의 제기', '독립된 효과 검증', '교사의 시간', '데이터 보호와 비용']
+    x0, y0, w, h = 60, 360, 96, 52
+    for k, t in enumerate(steps):
+        x, y = x0 + k * w, y0 - (k + 1) * h
+        s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{(k+1)*h}" fill="{bg}" stroke="{ink}" stroke-width="2.2"/>')
+        s.append(f'<text x="{x+12}" y="{y+24}" font-family="Playfair Display" font-weight="900" font-size="20" fill="{acc}">{k+1}</text>')
+        s.append(f'<text x="{x+w/2}" y="{y0+24 if k % 2 == 0 else y0+44}" class="lbl" fill="{ink}" text-anchor="middle" style="font-size:12px">{t}</text>')
+        s.append(f'<line x1="{x+w/2}" y1="{y0+4}" x2="{x+w/2}" y2="{y0+(10 if k % 2 == 0 else 30)}" stroke="{ink}" stroke-width="1" opacity=".5"/>')
+    # top: rollout
+    tx, ty = x0 + 5 * w, y0 - 5 * h
+    s.append(f'<rect x="{tx-4}" y="{ty-44}" width="72" height="34" rx="17" fill="{acc}"/>')
+    s.append(f'<text x="{tx+32}" y="{ty-22}" class="lbl" fill="{bg}" text-anchor="middle">확대</text>')
+    s.append(f'<path d="M{x0+5*w-20} {ty+6} l14 -14" stroke="{acc}" stroke-width="2.2"/>')
+    # shortcut
+    s.append(f'<path d="M{x0-10} {y0-20} C 120 40, 360 20, {tx-14} {ty-40}" fill="none" stroke="{a2}" stroke-width="2.6" stroke-dasharray="8 7"/>')
+    s.append(f'<path d="M{tx-30} {ty-50} l18 10 l-16 12" fill="none" stroke="{a2}" stroke-width="2.6" stroke-linejoin="round"/>')
+    s.append(f'<text x="300" y="32" class="lbl" fill="{a2}" text-anchor="middle">2029 · 일정표대로 서두르면</text>')
+    s.append(f'<circle cx="{x0-10}" cy="{y0-20}" r="6" fill="{a2}"/>')
+    return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
