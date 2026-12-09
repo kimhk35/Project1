@@ -569,3 +569,33 @@ def art_order(c):
     s.append(f'<text x="300" y="32" class="lbl" fill="{a2}" text-anchor="middle">2029 · 일정표대로 서두르면</text>')
     s.append(f'<circle cx="{x0-10}" cy="{y0-20}" r="6" fill="{a2}"/>')
     return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
+
+
+def art_understand(c):
+    # correct? x explainable? : the rule asks who wrote it, the question is whether it was understood
+    ink, acc, bg, a2, mute = c['ink'], c['acc'], c['bg'], c['acc2'], c['mute']
+    s = []
+    X0, Y0, S = 150, 40, 150
+    cells = [  # (col, row, label, fill, text colour)
+        (0, 0, '설명하는 오답', bg, ink), (1, 0, '이해한 정답', acc, bg),
+        (0, 1, '모르는 오답', bg, ink), (1, 1, '이해 없는 정답', a2, bg)]
+    for col, row, t, f, tc in cells:
+        x, y = X0 + col * S, Y0 + row * S
+        s.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" fill="{f}" stroke="{ink}" stroke-width="2.2"/>')
+        s.append(f'<text x="{x+S/2}" y="{y+S/2+6}" font-family="Noto Serif KR" font-weight="900" font-size="16" fill="{tc}" text-anchor="middle">{t}</text>')
+    # proof check mark and question mark
+    s.append(f'<path d="M{X0+S+20} {Y0+2*S-26} l10 10 l20 -22" fill="none" stroke="{bg}" stroke-width="4" stroke-linecap="round"/>')
+    s.append(f'<text x="{X0+2*S-24}" y="{Y0+2*S-16}" font-family="Noto Serif KR" font-weight="900" font-size="26" fill="{bg}" text-anchor="middle">?</text>')
+    # axes
+    s.append(f'<path d="M{X0} {Y0+2*S+20} h{2*S}" stroke="{ink}" stroke-width="2"/><path d="M{X0+2*S-8} {Y0+2*S+14} l8 6 l-8 6" fill="none" stroke="{ink}" stroke-width="2"/>')
+    s.append(f'<text x="{X0+S}" y="{Y0+2*S+46}" class="lbl" fill="{ink}" text-anchor="middle">답이 옳은가</text>')
+    s.append(f'<path d="M{X0-20} {Y0+2*S} v{-2*S}" stroke="{ink}" stroke-width="2"/><path d="M{X0-26} {Y0+8} l6 -8 l6 8" fill="none" stroke="{ink}" stroke-width="2"/>')
+    s.append(f'<text x="{X0-34}" y="{Y0+S}" class="lbl" fill="{ink}" text-anchor="middle" transform="rotate(-90 {X0-34} {Y0+S})">설명할 수 있는가</text>')
+    # what rules ask vs what should be asked
+    s.append(f'<text x="{X0+2*S+24}" y="{Y0+2*S-60}" class="lbl" fill="{a2}">규정이 묻는 것</text>')
+    s.append(f'<text x="{X0+2*S+24}" y="{Y0+2*S-40}" class="lbl" fill="{a2}" style="font-size:12px">누가 썼는가</text>')
+    s.append(f'<text x="{X0+2*S+24}" y="{Y0+48}" class="lbl" fill="{acc}">물어야 할 것</text>')
+    s.append(f'<text x="{X0+2*S+24}" y="{Y0+68}" class="lbl" fill="{acc}" style="font-size:12px">이해했는가</text>')
+    s.append(f'<path d="M{X0+2*S+60} {Y0+2*S-80} C {X0+2*S+80} 200, {X0+2*S+80} 140, {X0+2*S+60} {Y0+84}" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="5 5"/>')
+    s.append(f'<path d="M{X0+2*S+54} {Y0+94} l6 -10 l8 9" fill="none" stroke="{ink}" stroke-width="2"/>')
+    return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
