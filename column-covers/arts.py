@@ -599,3 +599,28 @@ def art_understand(c):
     s.append(f'<path d="M{X0+2*S+60} {Y0+2*S-80} C {X0+2*S+80} 200, {X0+2*S+80} 140, {X0+2*S+60} {Y0+84}" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="5 5"/>')
     s.append(f'<path d="M{X0+2*S+54} {Y0+94} l6 -10 l8 9" fill="none" stroke="{ink}" stroke-width="2"/>')
     return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
+
+
+def art_gap(c):
+    # same AI to two students, the gap widening through access, use, learning
+    ink, acc, bg, a2, mute = c['ink'], c['acc'], c['bg'], c['acc2'], c['mute']
+    s = []
+    cols = [(220, '1차 격차', '접근'), (360, '2차 격차', '활용 역량'), (500, '3차 격차', '배움의 결과')]
+    for x, a, b in cols:
+        s.append(f'<line x1="{x}" y1="60" x2="{x}" y2="330" stroke="{ink}" stroke-width="1" stroke-dasharray="3 6" opacity=".35"/>')
+        s.append(f'<text x="{x}" y="356" class="lbl" fill="{mute}" text-anchor="middle" style="font-size:12px">{a}</text>')
+        s.append(f'<text x="{x}" y="378" class="lbl" fill="{ink}" text-anchor="middle">{b}</text>')
+    # shared AI source
+    s.append(f'<rect x="40" y="160" width="96" height="76" rx="14" fill="{bg}" stroke="{ink}" stroke-width="2.4"/>')
+    s.append(f'<text x="88" y="208" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="{ink}" text-anchor="middle">AI</text>')
+    s.append(f'<text x="88" y="262" class="lbl" fill="{ink}" text-anchor="middle">같은 AI</text>')
+    # two paths diverging
+    s.append(f'<path d="M136 190 C 220 186, 300 150, 360 120 S 470 70, 560 62" fill="none" stroke="{acc}" stroke-width="4"/>')
+    s.append(f'<path d="M136 206 C 220 210, 300 236, 360 260 S 470 304, 560 312" fill="none" stroke="{a2}" stroke-width="4" stroke-dasharray="10 7"/>')
+    for x, y1, y2 in [(220, 178, 216), (360, 120, 260), (500, 70, 300)]:
+        s.append(f'<circle cx="{x}" cy="{y1}" r="6" fill="{acc}"/><circle cx="{x}" cy="{y2}" r="6" fill="{a2}"/>')
+    s.append(f'<path d="M574 62 h10 v250 h-10" fill="none" stroke="{ink}" stroke-width="1.8"/>')
+    s.append(f'<text x="560" y="44" class="lbl" fill="{acc}" text-anchor="end">묻고 확인하고 다시 푼다</text>')
+    s.append(f'<text x="250" y="300" class="lbl" fill="{a2}" text-anchor="middle">찍어 올리고 옮겨 적는다</text>')
+    s.append(f'<text x="40" y="410" class="lbl" fill="{ink}" opacity=".6">기회는 같았는데 남은 배움은 같을까</text>')
+    return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
