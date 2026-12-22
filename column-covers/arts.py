@@ -624,3 +624,42 @@ def art_gap(c):
     s.append(f'<text x="250" y="300" class="lbl" fill="{a2}" text-anchor="middle">찍어 올리고 옮겨 적는다</text>')
     s.append(f'<text x="40" y="410" class="lbl" fill="{ink}" opacity=".6">기회는 같았는데 남은 배움은 같을까</text>')
     return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
+
+
+def art_target(c):
+    # draw the target before the answer, then go back to the first sheet and update its structure
+    ink, acc, bg, a2, mute = c['ink'], c['acc'], c['bg'], c['acc2'], c['mute']
+    s = []
+    # 1. target drawn first
+    tx, ty = 110, 170
+    for r, f in [(70, bg), (50, bg), (30, bg), (12, acc)]:
+        s.append(f'<circle cx="{tx}" cy="{ty}" r="{r}" fill="{f}" stroke="{ink}" stroke-width="2.2"/>')
+    s.append(f'<text x="{tx}" y="{ty+104}" class="lbl" fill="{ink}" text-anchor="middle">확인 방법을</text>')
+    s.append(f'<text x="{tx}" y="{ty+124}" class="lbl" fill="{ink}" text-anchor="middle">답보다 먼저</text>')
+    # 2. the answer arrives
+    s.append(f'<rect x="232" y="132" width="96" height="70" rx="10" fill="{a2}" stroke="{ink}" stroke-width="2.4"/>')
+    s.append(f'<text x="280" y="176" font-family="Noto Serif KR" font-weight="900" font-size="20" fill="{bg}" text-anchor="middle">AI 답</text>')
+    s.append(f'<path d="M226 168 L{tx+22} {ty}" stroke="{ink}" stroke-width="2.4"/>')
+    s.append(f'<path d="M{tx+36} {ty-8} l-14 8 l14 8" fill="none" stroke="{ink}" stroke-width="2.4" stroke-linejoin="round"/>')
+    s.append(f'<text x="280" y="232" class="lbl" fill="{ink}" text-anchor="middle">과녁에 대어 본다</text>')
+    # 3. back to the first sheet, structure updated
+    sx, sy = 400, 70
+    s.append(f'<rect x="{sx}" y="{sy}" width="170" height="210" rx="6" fill="#FFFDF8" stroke="{ink}" stroke-width="2"/>')
+    s.append(f'<text x="{sx+16}" y="{sy+30}" class="lbl" fill="{ink}" style="font-size:12px">처음 종이</text>')
+    nodes = [(sx+45, sy+80), (sx+125, sy+80), (sx+45, sy+165), (sx+125, sy+165)]
+    for a, b in [(0, 1), (0, 2), (2, 3)]:
+        s.append(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}" stroke="{ink}" stroke-width="2"/>')
+    s.append(f'<line x1="{nodes[1][0]}" y1="{nodes[1][1]}" x2="{nodes[3][0]}" y2="{nodes[3][1]}" stroke="{acc}" stroke-width="3.4"/>')
+    s.append(f'<line x1="{nodes[0][0]+10}" y1="{nodes[0][1]+10}" x2="{nodes[3][0]-10}" y2="{nodes[3][1]-10}" stroke="{a2}" stroke-width="2" stroke-dasharray="4 5"/>')
+    s.append(f'<path d="M{sx+74} {sy+112} l20 20 M{sx+94} {sy+112} l-20 20" stroke="{a2}" stroke-width="2.4"/>')
+    for x, y in nodes:
+        s.append(f'<circle cx="{x}" cy="{y}" r="13" fill="{bg}" stroke="{ink}" stroke-width="2.2"/>')
+    s.append(f'<text x="{sx+125}" y="{sy+56}" class="lbl" fill="{acc}" text-anchor="middle" style="font-size:12px">고친 선</text>')
+    s.append(f'<text x="{sx+85}" y="{sy+240}" class="lbl" fill="{ink}" text-anchor="middle">마지막에 구조를 갱신</text>')
+    # loop from answer to sheet and back to target
+    s.append(f'<path d="M332 150 C 360 120, 370 110, 394 110" fill="none" stroke="{ink}" stroke-width="2"/>')
+    s.append(f'<path d="M386 102 l10 8 l-10 8" fill="none" stroke="{ink}" stroke-width="2"/>')
+    s.append(f'<path d="M485 326 C 470 390, 160 390, {tx} {ty+138}" fill="none" stroke="{acc}" stroke-width="2.2" stroke-dasharray="6 6"/>')
+    s.append(f'<path d="M{tx-8} {ty+150} l8 -12 l8 12" fill="none" stroke="{acc}" stroke-width="2.2"/>')
+    s.append(f'<text x="300" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="middle">상자를 싣기 전에 몇 개인지 적어 둔다</text>')
+    return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
