@@ -663,3 +663,32 @@ def art_target(c):
     s.append(f'<path d="M{tx-8} {ty+150} l8 -12 l8 12" fill="none" stroke="{acc}" stroke-width="2.2"/>')
     s.append(f'<text x="300" y="404" class="lbl" fill="{ink}" opacity=".6" text-anchor="middle">상자를 싣기 전에 몇 개인지 적어 둔다</text>')
     return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
+
+
+def art_agree(c):
+    # one word, two meanings: the student's and the teacher's '증가한다', and the shared place they must meet
+    ink, acc, bg, a2, mute = c['ink'], c['acc'], c['bg'], c['acc2'], c['mute']
+    s = []
+    # center word card
+    s.append(f'<rect x="228" y="30" width="144" height="58" rx="10" fill="{ink}"/>')
+    s.append(f'<text x="300" y="68" font-family="Noto Serif KR" font-weight="900" font-size="22" fill="{bg}" text-anchor="middle">증가한다</text>')
+    # two panels
+    for x0, col, who in [(40, a2, '학생이 걸어 둔 뜻'), (340, acc, '교사가 걸어 둔 뜻')]:
+        s.append(f'<rect x="{x0}" y="130" width="220" height="170" rx="8" fill="#FFFDF8" stroke="{ink}" stroke-width="2"/>')
+        s.append(f'<line x1="{x0+20}" y1="276" x2="{x0+200}" y2="276" stroke="{mute}" stroke-width="1.4"/>')
+        s.append(f'<text x="{x0+110}" y="326" class="lbl" fill="{col}" text-anchor="middle">{who}</text>')
+        cx = x0 + 110
+        s.append(f'<path d="M300 88 C 300 110, {cx} 104, {cx} 126" fill="none" stroke="{col}" stroke-width="2.4"/>')
+        s.append(f'<path d="M{cx-7} 118 l7 10 l7 -10" fill="none" stroke="{col}" stroke-width="2.4"/>')
+    # student: wobbly curve that goes up overall
+    s.append(f'<path d="M62 262 C 90 250, 100 210, 122 226 S 160 190, 182 204 S 220 160, 240 150" fill="none" stroke="{a2}" stroke-width="3.2"/>')
+    s.append(f'<text x="150" y="168" class="lbl" fill="{ink}" text-anchor="middle" style="font-size:12px">대체로 올라간다</text>')
+    # teacher: parabola, increasing only on an interval
+    s.append(f'<path d="M362 160 Q 450 330, 538 160" fill="none" stroke="{mute}" stroke-width="2.4" stroke-dasharray="5 5"/>')
+    s.append(f'<path d="M450 245 Q 495 245, 538 160" fill="none" stroke="{acc}" stroke-width="3.6"/>')
+    s.append(f'<line x1="450" y1="252" x2="450" y2="276" stroke="{acc}" stroke-width="1.6"/>')
+    s.append(f'<text x="536" y="266" class="lbl" fill="{acc}" text-anchor="end" style="font-size:12px">이 구간에서만</text>')
+    # shared place below
+    s.append(f'<rect x="150" y="352" width="300" height="44" rx="22" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="6 6"/>')
+    s.append(f'<text x="300" y="380" class="lbl" fill="{ink}" text-anchor="middle">공유된 개념화 · 합의할 자리</text>')
+    return '<svg viewBox="0 0 600 420">' + ''.join(s) + '</svg>'
